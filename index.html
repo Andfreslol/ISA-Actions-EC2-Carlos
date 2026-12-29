@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISA - GitHub Actions a EC2</title>
+  <style>
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #eef2f7; color: #1f2937; }
+    header { background: #24292f; color: #fff; padding: 28px 40px; }
+    header h1 { margin: 0 0 6px; font-size: 30px; }
+    header p { margin: 0; color: #c9d1d9; }
+    main { max-width: 860px; margin: 32px auto; background: #fff; border-radius: 10px; padding: 28px 36px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+    h2 { color: #0969da; margin-top: 0; }
+    ol li { margin: 6px 0; }
+    .version { display: inline-block; background: #1a7f37; color: #fff; padding: 6px 14px; border-radius: 20px; font-weight: bold; }
+    footer { text-align: center; color: #6b7280; font-size: 14px; margin-bottom: 30px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Despliegue continuo con GitHub Actions</h1>
+    <p>Integración de Sistemas y Arquitecturas (ISA) · UTN</p>
+  </header>
+  <main>
+    <p class="version">Versión 1</p>
+    <h2>¿Cómo llegó esta página aquí?</h2>
+    <ol>
+      <li>Se hizo un push a la rama main del repositorio en GitHub.</li>
+      <li>GitHub Actions ejecutó el workflow <strong>deploy-ec2.yml</strong>.</li>
+      <li>La acción <strong>easingthemes/ssh-deploy</strong> copió los archivos por SSH a <strong>/var/www/html</strong>.</li>
+      <li>Apache, en una instancia Ubuntu de Amazon EC2, sirve la página.</li>
+    </ol>
+    <p>Estudiante: Carlos Andrés García Bustamante</p>
+  </main>
+  <footer>Desplegado automáticamente desde GitHub Actions</footer>
+</body>
+</html>
