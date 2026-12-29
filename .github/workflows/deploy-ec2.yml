@@ -1,0 +1,24 @@
+name: Despliegue a EC2 Carlos
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  deploy:
+    name: Desplegar a EC2
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Revisar código
+        uses: actions/checkout@v4
+
+      - name: Desplegar al servidor
+        uses: easingthemes/ssh-deploy@main
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.EC2_SSH_KEY }}
+          REMOTE_HOST: ${{ secrets.HOST_DNS }}
+          REMOTE_USER: ${{ secrets.USERNAME }}
+          TARGET: ${{ secrets.TARGET_DIR }}
+          EXCLUDE: "/.git/, /.github/"
